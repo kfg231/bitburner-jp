@@ -5,6 +5,8 @@ import { Typography, TableCell, TableRow } from "@mui/material";
 import { formatExp, formatSkill } from "../formatNumber";
 import { useStyles } from "./CharacterOverview";
 
+import { t } from "../../i18n";
+
 interface ITableRowData {
   content?: string;
   level?: number;
@@ -35,7 +37,7 @@ export const StatsRow = ({ name, color, children, data }: IProps): React.ReactEl
   return (
     <TableRow>
       <TableCell classes={{ root: classes.cellNone }}>
-        <Typography style={{ color: color }}>{name}</Typography>
+        <Typography style={{ color: color }}>{t(name)}</Typography>
       </TableCell>
       <TableCell align="right" classes={{ root: classes.cellNone }}>
         {content && <Typography style={{ color: color }}>{content}</Typography>}

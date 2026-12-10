@@ -79,6 +79,7 @@ import { ErrorModal } from "../ErrorHandling/ErrorModal";
 import { DWRoot } from "../DarkNet/DWRoot";
 import { DocumentationPopUp } from "../Documentation/ui/DocumentationPopUp";
 import { CustomPage } from "./CustomPage";
+import { LanguageToggle } from "./React/LanguageToggle";
 import { Settings } from "../Settings/Settings";
 
 const htmlLocation = location;
@@ -520,6 +521,7 @@ export function GameRoot(): React.ReactElement {
         </BypassWrapper>
       </ErrorBoundary>
       <V2Modal />
+      <LanguageToggle />
     </>
   );
 }

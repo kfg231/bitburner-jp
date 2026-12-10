@@ -14,6 +14,7 @@ import { formatPercent, formatNumber } from "./formatNumber";
 import { Modal } from "./React/Modal";
 import { Money } from "./React/Money";
 import { StatsRow } from "./React/StatsRow";
+import { t } from "../i18n";
 import { StatsTable } from "./React/StatsTable";
 import { useCycleRerender } from "./React/hooks";
 import { getMaxRep } from "../Go/effects/effect";
@@ -75,12 +76,12 @@ function MultiplierTable(props: MultTableProps): React.ReactElement {
           const multText = tooltipText ? (
             <Tooltip title={<span>{tooltipText}</span>}>
               <span>
-                {mult}
+                {t(mult)}
                 <Info sx={{ ml: 1, fontSize: "1.25rem", verticalAlign: "middle" }} color="info" />
               </span>
             </Tooltip>
           ) : (
-            mult
+            t(mult)
           );
 
           if (effValue !== null && effValue !== value && canAccessBitNodeFeature(5)) {

@@ -3,6 +3,15 @@ import { createTheme, ThemeProvider, Theme, StyledEngineProvider } from "@mui/ma
 import { EventEmitter } from "../../utils/EventEmitter";
 import { Settings } from "../../Settings/Settings";
 
+// The bundled fonts have no Japanese glyphs. Appended here because saved settings override the default font list.
+function withJapaneseFallback(fontFamily: React.CSSProperties["fontFamily"]): string {
+  const japanese = '"BIZ UDGothic", "MS Gothic", "Noto Sans Mono CJK JP"';
+  const list = String(fontFamily);
+  return /,\s*monospace\s*$/.test(list)
+    ? list.replace(/,\s*monospace\s*$/, `, ${japanese}, monospace`)
+    : `${list}, ${japanese}`;
+}
+
 export const ThemeEvents = new EventEmitter<[]>();
 
 declare module "@mui/material/styles" {
@@ -123,7 +132,7 @@ export function refreshTheme(): void {
       },
     },
     typography: {
-      fontFamily: Settings.styles.fontFamily,
+      fontFamily: withJapaneseFallback(Settings.styles.fontFamily),
       fontSize: Settings.styles.fontSize,
       button: {
         textTransform: "none",
@@ -428,7 +437,7 @@ export function refreshTheme(): void {
       MuiLink: {
         styleOverrides: {
           root: {
-            fontFamily: Settings.styles.fontFamily,
+            fontFamily: withJapaneseFallback(Settings.styles.fontFamily),
           },
         },
       },

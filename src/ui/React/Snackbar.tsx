@@ -7,6 +7,7 @@ import { EventEmitter } from "../../utils/EventEmitter";
 import Alert from "@mui/material/Alert";
 import Paper from "@mui/material/Paper";
 import { logBoxBaseZIndex } from "./Constants";
+import { t } from "../../i18n";
 
 interface IProps {
   children: React.ReactNode | React.ReactNode[];
@@ -44,7 +45,7 @@ export function Snackbar({ hidden }: { hidden: boolean }): React.ReactElement {
   useEffect(() => {
     if (hidden) return;
     return SnackbarEvents.subscribe((s, variant, duration) => {
-      const id = enqueueSnackbar(<Alert severity={variant}>{s}</Alert>, {
+      const id = enqueueSnackbar(<Alert severity={variant}>{t(s)}</Alert>, {
         content: (k, m) => <Paper key={k}>{m}</Paper>,
         variant: variant,
         autoHideDuration: duration,

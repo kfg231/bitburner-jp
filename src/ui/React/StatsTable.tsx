@@ -4,6 +4,7 @@ import { Table, TableCell } from "./Table";
 import { TableBody, TableRow, Table as MuiTable, Typography } from "@mui/material";
 import { makeStyles } from "tss-react/mui";
 import type { Property } from "csstype";
+import { t } from "../../i18n";
 
 interface StatsTableProps {
   rows: ReactNode[][];
@@ -32,7 +33,7 @@ export function StatsTable({ rows, title, wide, textAlign, paddingLeft }: StatsT
               {row.map((cell, cellIndex) => (
                 <TableCell key={cellIndex} className={cellIndex === 0 ? classes.firstCell : classes.nonFirstCell}>
                   <Typography component="div" noWrap>
-                    {cell}
+                    {t(cell)}
                   </Typography>
                 </TableCell>
               ))}

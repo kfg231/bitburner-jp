@@ -2,6 +2,7 @@ import { AlertEvents } from "./AlertManager";
 
 import React from "react";
 import { Typography } from "@mui/material";
+import { t } from "../../i18n";
 
 export function dialogBoxCreate(
   txt: string | React.JSX.Element,
@@ -11,10 +12,10 @@ export function dialogBoxCreate(
     typeof txt !== "string" ? (
       txt
     ) : html ? (
-      <div dangerouslySetInnerHTML={{ __html: txt }}></div>
+      <div dangerouslySetInnerHTML={{ __html: t(txt) }}></div>
     ) : (
       <Typography component="span" style={{ whiteSpace: "pre-wrap" }}>
-        {txt}
+        {t(txt)}
       </Typography>
     ),
     canBeDismissedEasily,

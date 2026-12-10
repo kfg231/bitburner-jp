@@ -1,9 +1,10 @@
 import { AllPages } from "./pages";
 import { EventEmitter } from "../utils/EventEmitter";
 import MathNotationOutput from "./data/MathNotationOutput.json";
+import { getLanguage } from "../i18n";
 
 export const resolvePage = (title: string): { pageName: string | null; pageContent: string } => {
-  const lang = new Intl.Locale(navigator.language).language;
+  const lang = getLanguage();
   const fallbackLang = "en"; // For untranslated languages
   let pageContent = null;
   let pageName = null;

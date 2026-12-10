@@ -33,3 +33,5 @@ dist/*.worker.*
 *.bundle.*
 index.html
 tsdoc-metadata.json
+.i18n-work/
+.serena/

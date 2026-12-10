@@ -28,6 +28,8 @@ import { Player } from "@player";
 import { OptionSwitch } from "../../ui/React/OptionSwitch";
 import { CONSTANTS } from "../../Constants";
 
+import { t } from "../../i18n";
+
 interface IProps {
   tab: OptionsTabName;
   setTab: (tab: OptionsTabName) => void;
@@ -49,7 +51,7 @@ const SideBarTab = (props: ITabProps): React.ReactElement => {
       selected={props.sideBarProps.tab === props.tabName}
       onClick={() => props.sideBarProps.setTab(props.tabName)}
     >
-      <Typography>{props.tabName}</Typography>
+      <Typography>{t(props.tabName)}</Typography>
     </ListItemButton>
   );
 };

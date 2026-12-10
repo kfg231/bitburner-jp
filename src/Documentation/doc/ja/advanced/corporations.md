@@ -1,0 +1,81 @@
+# 企業
+
+企業（Corporation）は Bitburner の興味深い機能です。ゲーム内で最も利益を生む機能ですが、その力が強すぎるため、多くの BitNode では罰則の修正が適用される傾向があります。ただし、初心者にとっては非常に複雑で分かりにくい機能です。互いに絡み合った仕組みが多いため、ミスをしやすく、そのミスが企業を致命的な状態に追い込むこともあります。このドキュメントでは、成功する企業を作るために知っておくべきすべての仕組みを説明します。
+
+ドキュメントは一見すると長く、圧倒されるかもしれませんが、以下のすべてのセクションを一度に読む必要はありません。まずは最初の 4 つのセクションを読むことをお勧めします。初心者にとって最も重要なセクションだからです。その後は、好きなときに続きのセクションを読んでください。
+
+## 目次
+
+- [基本的なゲームプレイと用語](./corporation/basic-gameplay-and-term.md)
+  - 基本的なゲームプレイ
+  - 用語
+- [FAQ](./corporation/faq.md)
+- [業界 - サプライチェーン](./corporation/industry-supply-chain.md)
+  - 基本用語
+  - 判断基準
+  - Agriculture + Chemical + Tobacco
+  - その他の製品業界
+  - 結論
+- [一般的なアドバイス](./corporation/general-advice.md)
+  - 第 1 ラウンド
+  - 第 2 ラウンド
+  - 第 3 ラウンド以降
+- [解放 - アップグレード - 研究](./corporation/unlocks-upgrade-research.md)
+  - 解放
+  - アップグレード
+  - 研究
+- [倉庫](./corporation/warehouse.md)
+- [ブースト素材](./corporation/boost-material.md)
+  - 事業部の生産倍率
+  - Optimizer
+  - 解法
+    - ラグランジュの未定乗数法
+  - 証明
+  - 保管スペースが少ない場合の対処
+- [事業部の基礎生産量](./corporation/division-raw-production.md)
+  - 定義
+  - 保管スペース不足による生産量の調整
+  - 計算式
+- [オフィス](./corporation/office.md)
+  - 基本情報
+  - アップグレード
+  - エネルギーとモラル
+  - 職種別の従業員生産量
+  - 従業員のステータスの計算
+- [品質](./corporation/quality.md)
+  - 基本用語
+  - 素材
+  - 製品
+- [Smart Supply](./corporation/smart-supply.md)
+  - ロジック
+  - 倉庫の混雑を検出する
+- [Wilson Analytics – 広告](./corporation/wilson-analytics-advert.md)
+  - 認知度と人気
+  - Wilson Analytics
+  - 広告
+  - アドバイス
+- [需要 – 競合](./corporation/demand-competition.md)
+  - 使用量
+  - 素材
+  - 製品
+- [製品](./corporation/product.md)
+  - 概要
+  - 計算式
+  - 製品のマークアップの近似値
+- [最適販売価格 – Market-TA2](./corporation/optimal-selling-price-market-ta2.md)
+  - 市場価格とマークアップの上限
+  - 販売量の最大化
+  - 最適販売価格
+- [財務諸表](./corporation/financial-statement.md)
+  - 総資産
+  - 評価額
+  - 投資オファー
+  - 配当
+  - 株式
+- [その他](./corporation/miscellany.md)
+  - 企業の状態
+  - インポートとエクスポート
+  - 数学ライブラリの使用
+    - Ceres Solver
+  - Noodles トリック
+  - ダミー事業部

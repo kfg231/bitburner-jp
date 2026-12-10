@@ -140,7 +140,10 @@ module.exports = (env, argv) => {
           use: {
             loader: "babel-loader",
             options: {
-              plugins: [enableReactRefresh && require.resolve("react-refresh/babel")].filter(Boolean),
+              plugins: [
+                require.resolve("./tools/i18n/babel-plugin"),
+                enableReactRefresh && require.resolve("react-refresh/babel"),
+              ].filter(Boolean),
               cacheDirectory: true,
             },
           },

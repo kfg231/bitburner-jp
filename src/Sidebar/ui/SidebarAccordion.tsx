@@ -12,6 +12,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { SidebarItem, ICreateProps as IItemProps, type SidebarItemProps } from "./SidebarItem";
 import type { Page } from "../../ui/Router";
 import type { PartialRecord } from "../../Types/Record";
+import { t, useLanguage } from "../../i18n";
 
 type SidebarAccordionProps = {
   key_: string;
@@ -58,6 +59,7 @@ export function SidebarAccordion({
   flash,
 }: SidebarAccordionProps): React.ReactElement {
   const [open, setOpen] = useState(true);
+  const language = useLanguage();
   const li_classes = useMemo(() => ({ root: classes.listitem }), [classes.listitem]);
 
   // Explicitly useMemo() to save rerendering deep chunks of this tree.
@@ -70,16 +72,17 @@ export function SidebarAccordion({
           <ListItem classes={li_classes} disablePadding>
             <ListItemButton onClick={() => setOpen((open) => !open)}>
               <ListItemIcon>
-                <Tooltip title={!sidebarOpen ? key_ : ""}>
+                <Tooltip title={!sidebarOpen ? t(key_) : ""}>
                   <Icon color={"primary"} />
                 </Tooltip>
               </ListItemIcon>
-              <ListItemText primary={<Typography>{key_}</Typography>} />
+              <ListItemText primary={<Typography>{t(key_)}</Typography>} />
               {open ? <ExpandLessIcon color="primary" /> : <ExpandMoreIcon color="primary" />}
             </ListItemButton>
           </ListItem>
         ),
-        [li_classes, sidebarOpen, key_, open, Icon],
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- t() reads the language globally
+        [li_classes, sidebarOpen, key_, open, Icon, language],
       )}
       <Collapse in={open} timeout="auto" unmountOnExit>
         {items.map((x) => {

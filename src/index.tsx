@@ -1,4 +1,5 @@
 import "./utils/Protections"; // Side-effect: Protect against certain unrecoverable errors
+import "./i18n"; // Side-effect: Define the global used by translated JSX. Must come before any UI module.
 
 import React from "react";
 import ReactDOM from "react-dom";
