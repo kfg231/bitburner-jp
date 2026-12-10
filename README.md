@@ -1,3 +1,6 @@
+# 遊び方
+- npm run start:devを実行。
+
 # Bitburner
 
 [![Join Discord](https://img.shields.io/discord/415207508303544321)](https://discord.gg/TFc3hKD)
